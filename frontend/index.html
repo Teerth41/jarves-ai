@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020813" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="jarvis-icon.png" />
+  <link rel="apple-touch-icon" href="jarvis-icon.png" />
+  <title>J.A.R.V.I.S. // 3D Holographic Core</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud-blueprint-bg" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <canvas class="atom-canvas back" id="atomBackCanvas" aria-hidden="true"></canvas>
+  <canvas class="atom-canvas front" id="atomFrontCanvas" aria-hidden="true"></canvas>
+
+  <main class="hud-shell" id="hudShell">
+    <!-- Minimalist Top Bar -->
+    <header class="hud-header">
+      <div class="brand-block">
+        <span class="pulse-dot" id="connDot"></span>
+        <span class="hud-title">J.A.R.V.I.S.</span>
+        <span class="vision-badge" id="visionBadge">VISION: ON</span>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="hud-chip" id="visionToggleBtn" aria-pressed="true">VISION: ON</button>
+        <button type="button" class="hud-chip" id="wakeToggleBtn" aria-pressed="false">WAKE: OFF</button>
+        <button type="button" class="hud-chip" id="voiceToggleBtn" aria-pressed="true">TTS: ON</button>
+        <button type="button" class="hud-chip" id="searchToggleBtn" aria-pressed="true">WEB: ON</button>
+        <button type="button" class="hud-chip" id="drawerToggleBtn" aria-expanded="false">DRAWER</button>
+      </div>
+    </header>
+
+    <!-- Slide-Out History & Settings Drawer -->
+    <aside class="hud-drawer hidden" id="hudDrawer" aria-label="History and Settings">
+      <div class="drawer-section">
+        <div class="drawer-row">
+          <span class="drawer-label">BACKEND ENDPOINT</span>
+          <button type="button" class="clear-btn" id="closeDrawerBtn">✕</button>
+        </div>
+        <div class="settings-row">
+          <input type="url" id="apiUrlInput" class="hud-input" placeholder="http://127.0.0.1:8000" autocomplete="off" />
+          <button type="button" class="hud-btn" id="saveApiUrlBtn">SAVE</button>
+        </div>
+        <p class="settings-hint">Session: <span id="sessionIdDisplay"></span></p>
+      </div>
+
+      <div class="drawer-section drawer-history">
+        <div class="drawer-row">
+          <span class="drawer-label">CONVERSATION HISTORY</span>
+          <div class="drawer-actions">
+            <button type="button" class="clear-btn" id="refreshHistoryBtn">SYNC</button>
+            <button type="button" class="clear-btn" id="clearLogBtn">CLR</button>
+          </div>
+        </div>
+        <div class="terminal-log" id="terminalLog" role="log" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <!-- Ultra-HD 3D Blue Atom Holographic Core Stage -->
+    <section class="reactor-stage" aria-label="J.A.R.V.I.S. 3D Holographic Atom">
+      <div class="atom-stage-box">
+        <button
+          type="button"
+          class="arc-reactor"
+          id="reactorBtn"
+          data-state="idle"
+          aria-label="Tap to speak to J.A.R.V.I.S."
+          title="Tap to speak"
+        >
+          <svg class="hud-rings-svg" viewBox="0 0 280 280" aria-hidden="true">
+            <!-- 1. Outer faint wide telemetry halo ring (CCW 36s) -->
+            <circle
+              class="hud-ring hud-ring-telemetry"
+              cx="140"
+              cy="140"
+              r="132"
+              stroke-dasharray="48 16 12 16 24 16"
+            />
+            <!-- 2. Outer segmented electric-cyan tech ring with fine radial ticks (CW 24s) -->
+            <circle
+              class="hud-ring hud-ring-tech"
+              cx="140"
+              cy="140"
+              r="118"
+              stroke-dasharray="24 8 4 8"
+            />
+            <circle
+              class="hud-ring hud-ring-ticks"
+              cx="140"
+              cy="140"
+              r="111"
+              stroke-dasharray="1.8 6.5"
+            />
+            <!-- 3. Mid dashed cyan arc ring with subtle glow (CCW 16s) -->
+            <circle
+              class="hud-ring hud-ring-mid"
+              cx="140"
+              cy="140"
+              r="102"
+              stroke-dasharray="36 14 14 14"
+            />
+            <!-- 4. Inner thin golden-amber accent arc ring (CW 12s) -->
+            <circle
+              class="hud-ring hud-ring-amber"
+              cx="140"
+              cy="140"
+              r="94"
+              stroke-dasharray="68 220 34 220"
+            />
+          </svg>
+          <img src="jarvis-icon.png" alt="J.A.R.V.I.S. Core" class="jarvis-center-img" />
+        </button>
+      </div>
+
+      <p class="core-status" id="statusText">STANDBY</p>
+
+      <!-- Live Captions Bar (Web Page Only) -->
+      <div class="live-caption-bar fade-out" id="liveCaptionBar" aria-live="polite">
+        <span class="caption-speaker" id="captionSpeaker"></span>
+        <span class="caption-text" id="captionText"></span>
+      </div>
+    </section>
+
+    <!-- Safety Protocol Overlay Card -->
+    <div class="confirm-bar hidden" id="confirmBar" data-risk="safety_protocol" role="region" aria-label="Safety Protocol Confirmation">
+      <div class="safety-card-header">
+        <span class="safety-badge" id="confirmLabel">SAFETY PROTOCOL ENGAGED</span>
+        <div class="confirm-actions">
+          <button type="button" class="confirm-btn approve" id="confirmYesBtn">CONFIRM</button>
+          <button type="button" class="confirm-btn abort" id="confirmNoBtn">CANCEL</button>
+        </div>
+      </div>
+      <div class="safety-fields" id="safetyFields"></div>
+    </div>
+
+    <!-- Minimalist Command Bar -->
+    <form class="command-bar" id="commandForm" autocomplete="off">
+      <button type="button" class="mic-btn" id="micBtn" aria-label="Voice input">MIC</button>
+      <input
+        type="text"
+        id="promptInput"
+        class="command-input"
+        placeholder="Speak or type a command, Sir..."
+        aria-label="Command input"
+      />
+      <button type="submit" class="send-btn" id="sendBtn">SEND</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

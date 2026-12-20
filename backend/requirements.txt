@@ -1,0 +1,17 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+google-genai>=1.0.0
+tavily-python>=0.5.0
+supabase>=2.10.0
+python-dotenv>=1.0.1
+pydantic>=2.9.0
+edge-tts>=6.1.12
+psutil>=6.0.0
+pyautogui>=0.9.54; sys_platform == "win32"
+python-docx>=1.1.2
+openpyxl>=3.1.5
+PyGetWindow>=0.0.9; sys_platform == "win32"
+pyperclip>=1.9.0; sys_platform == "win32"
+mss>=9.0.1; sys_platform == "win32"
+Pillow>=10.4.0
+pywebview>=5.3.0; sys_platform == "win32"

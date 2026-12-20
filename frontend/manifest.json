@@ -1,0 +1,18 @@
+{
+  "name": "J.A.R.V.I.S. AI Assistant",
+  "short_name": "J.A.R.V.I.S.",
+  "description": "Personal 3D Holographic AI Assistant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020813",
+  "theme_color": "#020813",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "jarvis-icon.png",
+      "sizes": "1230x1230",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

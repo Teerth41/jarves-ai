@@ -1,0 +1,13 @@
+# Secrets & local environment
+backend/.env
+.env
+*.env.local
+
+# Python virtual environments & cache
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Local SQLite database
+backend/jarvis_history.db
+*.db
